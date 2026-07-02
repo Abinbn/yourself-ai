@@ -149,8 +149,16 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: "Space Mono", ui-monospace, monospace;
-    overflow: hidden;
   }
+}
+
+/* Accessible focus ring for the orange theme */
+.focus-ring:focus { outline: none; }
+.focus-ring:focus-visible {
+  outline: 2px solid var(--retro-cream);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px oklch(0 0 0 / 0.6);
+  border-radius: 6px;
 }
 
 /* ---------- Retro CRT landing styles ---------- */
@@ -311,11 +319,41 @@
   background: var(--retro-cream);
   color: oklch(0.2 0.02 60);
   border: 1px solid oklch(0.98 0.02 85);
-  box-shadow: 0 0 0 2px oklch(0 0 0 / 0.4), 0 0 24px oklch(0.94 0.055 85 / 0.35);
+  box-shadow: 0 0 24px oklch(0.94 0.055 85 / 0.4);
   transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
 .btn-primary:hover {
-  box-shadow: 0 0 0 2px oklch(0 0 0 / 0.4), 0 0 32px oklch(0.94 0.055 85 / 0.6);
+  box-shadow: 0 0 34px oklch(0.94 0.055 85 / 0.7);
+}
+
+/* Matrix typing lines (mobile) */
+.matrix-line {
+  opacity: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: matrix-type 0.6s steps(24, end) forwards;
+  text-shadow: 0 0 6px oklch(0.94 0.055 85 / 0.5);
+}
+@keyframes matrix-type {
+  from { opacity: 0; max-width: 0; }
+  to { opacity: 1; max-width: 100%; }
+}
+
+.skeleton-bar {
+  height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--retro-cream) 15%, transparent) 0%,
+    color-mix(in oklch, var(--retro-cream) 45%, transparent) 50%,
+    color-mix(in oklch, var(--retro-cream) 15%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shine 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-shine {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 .btn-secondary {
   color: var(--retro-cream);
