@@ -63,12 +63,12 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.18 0.02 60);
+  --background: #d85b12;
   --foreground: oklch(0.94 0.04 85);
   /* Retro palette */
   --retro-cream: oklch(0.94 0.055 85);
   --retro-amber: oklch(0.82 0.15 75);
-  --retro-screen: oklch(0.35 0.09 145);
+  --retro-screen: #ff8a00;
   --retro-chassis: oklch(0.78 0.03 80);
   --retro-chassis-dark: oklch(0.62 0.035 75);
   --retro-chassis-deep: oklch(0.42 0.02 70);
@@ -175,13 +175,13 @@
 }
 .font-headline-lg-mobile {
   font-family: "VT323", "Space Mono", monospace;
-  font-size: 3rem;
+  font-size: 4.25rem;
   line-height: 1.05;
 }
 @media (min-width: 768px) {
   .font-headline-display {
     font-family: "VT323", "Space Mono", monospace;
-    font-size: 5.25rem;
+    font-size: 7.5rem;
     line-height: 1;
     letter-spacing: 0.01em;
   }
