@@ -59,6 +59,8 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-monitor-badge: var(--monitor-badge);
+  --color-monitor-badge-foreground: var(--monitor-badge-foreground);
 }
 
 :root {
@@ -73,6 +75,8 @@
   --retro-chassis-dark: oklch(0.62 0.035 75);
   --retro-chassis-deep: oklch(0.42 0.02 70);
   --retro-bezel: oklch(0.22 0.01 70);
+  --monitor-badge: oklch(0.16 0.005 70);
+  --monitor-badge-foreground: oklch(1 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
@@ -175,6 +179,29 @@
   letter-spacing: 0.12em;
   font-weight: 700;
   font-size: 13px;
+}
+.cta-compact {
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+.monitor-badge-label {
+  font-size: 7px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+.system-status-line {
+  font-size: 5px;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+}
+@media (min-width: 640px) {
+  .cta-compact { font-size: 11px; }
+  .monitor-badge-label { font-size: 8px; }
+  .system-status-line { font-size: 7px; }
+}
+@media (min-width: 768px) {
+  .system-status-line { font-size: 8px; }
 }
 .font-body-md {
   font-family: "Space Grotesk", system-ui, sans-serif;
@@ -336,12 +363,14 @@
   opacity: 0;
   white-space: nowrap;
   overflow: hidden;
-  animation: matrix-type 0.6s steps(24, end) forwards;
+  animation: matrix-type-loop 4.2s steps(24, end) infinite;
   text-shadow: 0 0 6px oklch(0.94 0.055 85 / 0.5);
 }
-@keyframes matrix-type {
-  from { opacity: 0; max-width: 0; }
-  to { opacity: 1; max-width: 100%; }
+@keyframes matrix-type-loop {
+  0% { opacity: 0; max-width: 0; }
+  12% { opacity: 1; max-width: 100%; }
+  78% { opacity: 1; max-width: 100%; }
+  100% { opacity: 0; max-width: 100%; }
 }
 
 .skeleton-bar {
@@ -368,6 +397,15 @@
 }
 .btn-secondary:hover {
   background: color-mix(in oklch, var(--retro-cream) 10%, transparent);
+}
+
+.status-ready {
+  text-shadow: 0 0 8px oklch(0.94 0.055 85 / 0.55);
+  animation: status-ready-pulse 1.8s ease-in-out infinite;
+}
+@keyframes status-ready-pulse {
+  0%, 100% { opacity: 0.66; }
+  50% { opacity: 1; }
 }
 
 .bg-surface-container-high {

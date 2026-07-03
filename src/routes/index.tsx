@@ -118,7 +118,7 @@ function Index() {
       <div className="vignette" />
 
       {/* Mobile-only header: brand top-right */}
-      <header className="md:hidden flex justify-end items-center w-full mb-4">
+      <header className="md:hidden flex justify-center items-center w-full mb-4">
         <div className="flex items-center gap-2">
           <span
             className="material-symbols-outlined text-retro-cream text-[20px]"
@@ -145,11 +145,6 @@ function Index() {
 
       <div className="computer-wrapper relative w-full md:w-[92%] max-w-[960px] aspect-[4/3] perspective-1000">
         <div className="computer-chassis w-full h-full p-4 sm:p-8 md:p-12 lg:p-16 flex flex-col items-center justify-center">
-          {/* Chassis badge */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-surface-container-high rounded text-on-surface font-label-caps tracking-widest text-[10px] shadow-sm border border-outline/20 z-20">
-            RETRO_OS // V1.0
-          </div>
-
           {/* Screen */}
           <div className="screen-bezel w-full h-full p-4 md:p-6 relative flex flex-col">
             <div className="absolute inset-0 z-0 overflow-hidden rounded-[18px]">
@@ -158,6 +153,10 @@ function Index() {
             <div className="screen-glass" />
 
             <div className="crt-content-area flex-1 flex flex-col h-full relative z-20">
+              <div className="monitor-badge-label absolute top-2 left-2 rounded-[3px] bg-monitor-badge px-2 py-0.5 font-label-caps text-monitor-badge-foreground">
+                RETRO_OS // V1.0
+              </div>
+
               {/* Desktop nav */}
               <div className="hidden md:flex justify-between items-center w-full mb-8">
                 <div className="flex items-center gap-2">
@@ -192,14 +191,14 @@ function Index() {
                   represents you — 24/7.
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-3 items-center">
-                  <button className="btn-primary focus-ring font-label-mono px-8 py-3 rounded-lg flex items-center gap-2 active:scale-95">
+                <div className="flex flex-col sm:flex-row gap-2 items-center">
+                  <button className="btn-primary cta-compact focus-ring font-label-mono flex items-center gap-2 rounded-md px-5 py-2 active:scale-95">
                     BEGIN SEQUENCE
-                    <span className="material-symbols-outlined text-[18px]">
+                    <span className="material-symbols-outlined text-[16px]">
                       arrow_forward
                     </span>
                   </button>
-                  <button className="btn-secondary focus-ring font-label-mono px-8 py-3 rounded-lg active:scale-95">
+                  <button className="btn-secondary cta-compact focus-ring font-label-mono rounded-md px-5 py-2 active:scale-95">
                     LEARN MORE
                   </button>
                 </div>
@@ -218,23 +217,20 @@ function Index() {
                     </div>
                   ))}
                 </div>
-                <div className="mt-4 space-y-2">
-                  <div className="skeleton-bar w-4/5" />
-                  <div className="skeleton-bar w-3/5" />
-                  <div className="skeleton-bar w-2/3" />
-                </div>
               </div>
 
               {/* Bottom system indicators */}
-              <div className="absolute bottom-0 left-0 w-full flex justify-between items-end pb-2 px-2 font-label-mono text-[9px] md:text-[10px] text-retro-cream/70 gap-2">
-                <div className="flex flex-wrap gap-2 md:gap-4">
+              <div className="system-status-line absolute bottom-0 left-0 w-full overflow-hidden px-2 pb-1 font-label-mono text-retro-cream/70">
+                <div className="flex items-center whitespace-nowrap">
                   <span className="flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 bg-retro-cream/50 rounded-full animate-pulse" />
-                    Thinking...
+                    <span className="h-1 w-1 shrink-0 rounded-full bg-retro-cream/50 animate-pulse" />
+                    <span>Thinking...</span>
+                    <span aria-hidden="true">•</span>
+                    <span>Personality: Active</span>
+                    <span aria-hidden="true">•</span>
+                    <span className="status-ready">[ SYSTEM READY // 92% TRAINED ]</span>
                   </span>
-                  <span>Personality: Active</span>
                 </div>
-                <div className="text-right">[ SYSTEM READY // 92% TRAINED ]</div>
               </div>
             </div>
           </div>
@@ -245,12 +241,12 @@ function Index() {
       </div>
 
       {/* Mobile-only CTAs below screen */}
-      <div className="md:hidden flex flex-col gap-3 items-stretch w-full mt-8 mb-2">
-        <button className="btn-primary focus-ring font-label-mono px-8 py-3 rounded-lg flex items-center justify-center gap-2 active:scale-95">
+      <div className="md:hidden flex flex-col gap-2 items-stretch w-full mt-6 mb-2">
+        <button className="btn-primary cta-compact focus-ring font-label-mono flex items-center justify-center gap-2 rounded-md px-5 py-2.5 active:scale-95">
           BEGIN SEQUENCE
-          <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+          <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
         </button>
-        <button className="btn-secondary focus-ring font-label-mono px-8 py-3 rounded-lg active:scale-95">
+        <button className="btn-secondary cta-compact focus-ring font-label-mono rounded-md px-5 py-2.5 active:scale-95">
           LEARN MORE
         </button>
       </div>
