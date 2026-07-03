@@ -180,19 +180,19 @@ function Index() {
               </div>
 
               {/* Desktop hero (inside screen) */}
-              <div className="hidden md:flex flex-1 flex-col items-center justify-start pt-4 text-center px-4">
-                <h1 className="font-headline-display text-retro-cream mb-6 leading-tight max-w-[640px] drop-shadow-md">
+              <div className="hidden md:flex flex-1 flex-col items-center justify-center text-center px-4">
+                <h1 className="font-headline-display text-retro-cream mb-4 leading-tight max-w-[640px] drop-shadow-md">
                   Train an AI That <br />
                   Becomes You
                   <span className="cursor-blink opacity-70">_</span>
                 </h1>
 
-                <p className="font-body-md text-retro-cream/90 max-w-[420px] mb-8 mx-auto">
+                <p className="font-body-md text-retro-cream/90 max-w-[420px] mb-6 mx-auto">
                   Create a digital version of yourself that thinks, responds, and
                   represents you — 24/7.
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-4 items-center">
+                <div className="flex flex-col sm:flex-row gap-3 items-center">
                   <button className="btn-primary focus-ring font-label-mono px-8 py-3 rounded-lg flex items-center gap-2 active:scale-95">
                     BEGIN SEQUENCE
                     <span className="material-symbols-outlined text-[18px]">
