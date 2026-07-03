@@ -153,7 +153,7 @@ function Index() {
             <div className="screen-glass" />
 
             <div className="crt-content-area flex-1 flex flex-col h-full relative z-20">
-              <div className="absolute top-2 left-2 rounded-[3px] bg-monitor-badge px-2 py-0.5 font-label-caps text-[7px] tracking-[0.1em] text-monitor-badge-foreground sm:text-[8px]">
+              <div className="monitor-badge-label absolute top-2 left-2 rounded-[3px] bg-monitor-badge px-2 py-0.5 font-label-caps text-monitor-badge-foreground">
                 RETRO_OS // V1.0
               </div>
 
@@ -192,13 +192,13 @@ function Index() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-2 items-center">
-                  <button className="btn-primary focus-ring font-label-mono flex items-center gap-2 rounded-md px-5 py-2 text-[10px] active:scale-95 sm:text-[11px]">
+                  <button className="btn-primary cta-compact focus-ring font-label-mono flex items-center gap-2 rounded-md px-5 py-2 active:scale-95">
                     BEGIN SEQUENCE
                     <span className="material-symbols-outlined text-[16px]">
                       arrow_forward
                     </span>
                   </button>
-                  <button className="btn-secondary focus-ring font-label-mono rounded-md px-5 py-2 text-[10px] active:scale-95 sm:text-[11px]">
+                  <button className="btn-secondary cta-compact focus-ring font-label-mono rounded-md px-5 py-2 active:scale-95">
                     LEARN MORE
                   </button>
                 </div>
@@ -220,15 +220,16 @@ function Index() {
               </div>
 
               {/* Bottom system indicators */}
-              <div className="absolute bottom-0 left-0 w-full overflow-hidden px-2 pb-1 font-label-mono text-[6px] text-retro-cream/70 sm:text-[7px] md:text-[8px]">
-                <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                  <span className="flex min-w-0 items-center gap-1">
+              <div className="system-status-line absolute bottom-0 left-0 w-full overflow-hidden px-2 pb-1 font-label-mono text-retro-cream/70">
+                <div className="flex items-center whitespace-nowrap">
+                  <span className="flex items-center gap-1">
                     <span className="h-1 w-1 shrink-0 rounded-full bg-retro-cream/50 animate-pulse" />
                     <span>Thinking...</span>
                     <span aria-hidden="true">•</span>
                     <span>Personality: Active</span>
+                    <span aria-hidden="true">•</span>
+                    <span className="status-ready">[ SYSTEM READY // 92% TRAINED ]</span>
                   </span>
-                  <span className="status-ready shrink-0 text-right">[ SYSTEM READY // 92% TRAINED ]</span>
                 </div>
               </div>
             </div>
@@ -241,11 +242,11 @@ function Index() {
 
       {/* Mobile-only CTAs below screen */}
       <div className="md:hidden flex flex-col gap-2 items-stretch w-full mt-6 mb-2">
-        <button className="btn-primary focus-ring font-label-mono flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-[10px] active:scale-95">
+        <button className="btn-primary cta-compact focus-ring font-label-mono flex items-center justify-center gap-2 rounded-md px-5 py-2.5 active:scale-95">
           BEGIN SEQUENCE
           <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
         </button>
-        <button className="btn-secondary focus-ring font-label-mono rounded-md px-5 py-2.5 text-[10px] active:scale-95">
+        <button className="btn-secondary cta-compact focus-ring font-label-mono rounded-md px-5 py-2.5 active:scale-95">
           LEARN MORE
         </button>
       </div>
