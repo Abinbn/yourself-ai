@@ -189,9 +189,14 @@
 @media (min-width: 768px) {
   .font-headline-display {
     font-family: "VT323", "Space Mono", monospace;
-    font-size: 4.5rem;
+    font-size: 3rem;
     line-height: 1;
     letter-spacing: 0.01em;
+  }
+}
+@media (min-width: 1024px) {
+  .font-headline-display {
+    font-size: 4rem;
   }
 }
 
