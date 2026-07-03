@@ -180,6 +180,29 @@
   font-weight: 700;
   font-size: 13px;
 }
+.cta-compact {
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+.monitor-badge-label {
+  font-size: 7px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+.system-status-line {
+  font-size: 5px;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+}
+@media (min-width: 640px) {
+  .cta-compact { font-size: 11px; }
+  .monitor-badge-label { font-size: 8px; }
+  .system-status-line { font-size: 7px; }
+}
+@media (min-width: 768px) {
+  .system-status-line { font-size: 8px; }
+}
 .font-body-md {
   font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 1rem;
