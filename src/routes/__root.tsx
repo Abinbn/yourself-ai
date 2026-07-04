@@ -91,6 +91,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Yourself AI — Train an AI That Becomes You" },
+      { name: "description", content: "Create a digital version of yourself that thinks, responds, and represents you — 24/7." },
+      { property: "og:description", content: "Create a digital version of yourself that thinks, responds, and represents you — 24/7." },
+      { name: "twitter:description", content: "Create a digital version of yourself that thinks, responds, and represents you — 24/7." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2007c835-a76a-4b2b-9e00-3e2a06831551/id-preview-70e131af--5aa6f69b-5d1b-4b5c-8c9f-93e36fbda960.lovable.app-1783138530952.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2007c835-a76a-4b2b-9e00-3e2a06831551/id-preview-70e131af--5aa6f69b-5d1b-4b5c-8c9f-93e36fbda960.lovable.app-1783138530952.png" },
     ],
     links: [
       {
