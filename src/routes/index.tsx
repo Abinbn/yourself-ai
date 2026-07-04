@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -112,6 +112,7 @@ const MATRIX_LINES = [
 ];
 
 function Index() {
+  const [powerOn, setPowerOn] = useState(true);
   return (
     <main className="w-full min-h-screen flex flex-col md:items-center md:justify-center overflow-hidden relative px-4 py-6 md:py-0">
       <div className="film-grain" />
@@ -147,12 +148,21 @@ function Index() {
         <div className="computer-chassis w-full h-full p-4 sm:p-8 md:p-12 lg:p-16 flex flex-col items-center justify-center">
           {/* Screen */}
           <div className="screen-bezel w-full h-full p-4 md:p-6 relative flex flex-col">
-            <div className="absolute inset-0 z-0 overflow-hidden rounded-[18px]">
+            <div
+              className="absolute inset-0 z-0 overflow-hidden rounded-[18px] transition-opacity duration-500"
+              style={{ opacity: powerOn ? 1 : 0 }}
+            >
               <CRTShader />
             </div>
             <div className="screen-glass" />
+            {!powerOn && (
+              <div className="absolute inset-0 z-[22] rounded-[18px] bg-black pointer-events-none" />
+            )}
 
-            <div className="crt-content-area flex-1 flex flex-col h-full relative z-20">
+            <div
+              className="crt-content-area flex-1 flex flex-col h-full relative z-20 transition-opacity duration-300"
+              style={{ opacity: powerOn ? 1 : 0 }}
+            >
               {/* Desktop nav */}
               <div className="hidden md:flex justify-between items-center w-full mb-8">
                 <div className="flex items-center gap-2">
@@ -218,9 +228,40 @@ function Index() {
             </div>
           </div>
 
-          {/* Monitor badge on bottom bezel */}
-          <div className="monitor-badge-label mt-2 md:mt-3 rounded-[3px] bg-monitor-badge px-2 py-0.5 font-label-caps text-monitor-badge-foreground self-start">
-            RETRO_OS // V1.0
+          {/* Bottom bezel: badge + retro control buttons + power */}
+          <div className="mt-2 md:mt-3 w-full flex items-center justify-between gap-3">
+            <div className="monitor-badge-label rounded-[3px] bg-monitor-badge px-2 py-0.5 font-label-caps text-monitor-badge-foreground">
+              RETRO_OS // V1.0
+            </div>
+
+            <div className="flex items-center gap-2 md:gap-3">
+              {["MENU", "-", "+", "AUTO"].map((label) => (
+                <button
+                  key={label}
+                  aria-label={`Monitor ${label} button`}
+                  className="monitor-btn focus-ring font-label-caps"
+                >
+                  {label}
+                </button>
+              ))}
+
+              <div className="flex items-center gap-1.5 md:gap-2 ml-1 md:ml-2">
+                <button
+                  aria-label="Power"
+                  aria-pressed={powerOn}
+                  onClick={() => setPowerOn((v) => !v)}
+                  className="monitor-power-btn focus-ring active:scale-95"
+                >
+                  <span className="material-symbols-outlined text-[14px] md:text-[16px] text-monitor-badge-foreground/80">
+                    power_settings_new
+                  </span>
+                </button>
+                <span
+                  aria-hidden="true"
+                  className={`monitor-led ${powerOn ? "monitor-led--on" : "monitor-led--off"}`}
+                />
+              </div>
+            </div>
           </div>
         </div>
 
