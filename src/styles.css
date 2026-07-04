@@ -417,3 +417,86 @@
 .drop-shadow-md {
   filter: drop-shadow(0 2px 6px oklch(0 0 0 / 0.6));
 }
+
+/* ---------- Monitor bezel control buttons ---------- */
+.monitor-btn {
+  min-width: 22px;
+  height: 18px;
+  padding: 0 6px;
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  color: oklch(0.25 0.01 70);
+  background: linear-gradient(180deg, oklch(0.82 0.03 80), oklch(0.62 0.03 75));
+  border: 1px solid oklch(0.45 0.02 70 / 0.6);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 oklch(0.98 0.02 85 / 0.8),
+    inset 0 -1px 0 oklch(0.3 0.01 60 / 0.5),
+    0 1px 2px oklch(0 0 0 / 0.35);
+  transition: transform 0.08s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+.monitor-btn:hover {
+  background: linear-gradient(180deg, oklch(0.86 0.03 80), oklch(0.66 0.03 75));
+}
+.monitor-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 3px oklch(0 0 0 / 0.5),
+    0 0 0 1px oklch(0.3 0.01 60 / 0.4);
+}
+@media (min-width: 768px) {
+  .monitor-btn { min-width: 30px; height: 22px; font-size: 8px; padding: 0 8px; }
+}
+
+.monitor-power-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, oklch(0.32 0.01 70), oklch(0.1 0.005 70) 75%);
+  border: 1px solid oklch(0.05 0.005 70);
+  box-shadow:
+    inset 0 2px 3px oklch(1 0 0 / 0.12),
+    inset 0 -3px 6px oklch(0 0 0 / 0.7),
+    0 2px 4px oklch(0 0 0 / 0.45);
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+@media (min-width: 768px) {
+  .monitor-power-btn { width: 36px; height: 36px; }
+}
+
+.monitor-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  display: inline-block;
+  border: 1px solid oklch(0 0 0 / 0.6);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+.monitor-led--on {
+  background: radial-gradient(circle at 30% 30%, #e6ff5a 0%, #b6ff1f 45%, #6fbf00 100%);
+  box-shadow:
+    0 0 4px #b6ff1f,
+    0 0 10px oklch(0.9 0.25 130 / 0.9),
+    0 0 18px oklch(0.85 0.28 135 / 0.6),
+    inset 0 -1px 2px oklch(0 0 0 / 0.35);
+  animation: led-pulse 2.2s ease-in-out infinite;
+}
+.monitor-led--off {
+  background: radial-gradient(circle at 30% 30%, #ff8a8a 0%, #ff2222 55%, #7a0000 100%);
+  box-shadow:
+    0 0 3px #ff2222,
+    0 0 8px oklch(0.7 0.24 25 / 0.7),
+    inset 0 -1px 2px oklch(0 0 0 / 0.4);
+}
+@media (min-width: 768px) {
+  .monitor-led { width: 9px; height: 9px; }
+}
+@keyframes led-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.25); }
+}
