@@ -217,6 +217,11 @@ function Index() {
 
             </div>
           </div>
+
+          {/* Monitor badge on bottom bezel */}
+          <div className="monitor-badge-label mt-2 md:mt-3 rounded-[3px] bg-monitor-badge px-2 py-0.5 font-label-caps text-monitor-badge-foreground self-start">
+            RETRO_OS // V1.0
+          </div>
         </div>
 
         {/* Desk shadow */}
