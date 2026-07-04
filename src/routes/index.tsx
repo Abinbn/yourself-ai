@@ -153,10 +153,6 @@ function Index() {
             <div className="screen-glass" />
 
             <div className="crt-content-area flex-1 flex flex-col h-full relative z-20">
-              <div className="monitor-badge-label absolute bottom-2 left-2 rounded-[3px] bg-monitor-badge px-2 py-0.5 font-label-caps text-monitor-badge-foreground">
-                RETRO_OS // V1.0
-              </div>
-
               {/* Desktop nav */}
               <div className="hidden md:flex justify-between items-center w-full mb-8">
                 <div className="flex items-center gap-2">
