@@ -219,19 +219,6 @@ function Index() {
                 </div>
               </div>
 
-              {/* Bottom system indicators */}
-              <div className="system-status-line absolute bottom-0 left-0 w-full overflow-hidden px-2 pb-1 font-label-mono text-retro-cream/70">
-                <div className="flex items-center whitespace-nowrap">
-                  <span className="flex items-center gap-1">
-                    <span className="h-1 w-1 shrink-0 rounded-full bg-retro-cream/50 animate-pulse" />
-                    <span>Thinking...</span>
-                    <span aria-hidden="true">•</span>
-                    <span>Personality: Active</span>
-                    <span aria-hidden="true">•</span>
-                    <span className="status-ready">[ SYSTEM READY // 92% TRAINED ]</span>
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
